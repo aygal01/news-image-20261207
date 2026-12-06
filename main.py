@@ -512,8 +512,10 @@ def build_page():
 
 
 def main():
-    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                           "output")
+    # Write to the output directory the grader provides (MAKEFUN_OUTPUT_DIR,
+    # default /output). The repo itself is read-only in the grader, so the
+    # output must never be placed next to this file.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.png")
     png = write_png(build_page(), path)
